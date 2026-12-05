@@ -34,7 +34,8 @@ final class FoldersRightsTableModel extends AbstractTableModel implements Rights
 		this.wanted = new boolean[rights.size()][groups.size()];
 		for (int row = 0; row < wanted.length; row++) {
 			for (int g = 0; g < groups.size(); g++) {
-				wanted[row][g] = right(row, g).inPhotos();
+				// état du fichier marqueur : valider sans rien toucher remet Photos d'équerre sur les fichiers
+				wanted[row][g] = right(row, g).inFile();
 			}
 		}
 	}

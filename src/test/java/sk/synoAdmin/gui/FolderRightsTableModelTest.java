@@ -24,11 +24,12 @@ class FolderRightsTableModelTest {
 	}
 
 	@Test
-	void caseInitiale_etatSynologyPhotos() {
+	void caseInitiale_etatDuFichier() {
 		final FolderRightsTableModel model = model();
 
 		assertEquals(Boolean.TRUE, model.getValueAt(0, 0));
-		assertEquals(Boolean.FALSE, model.getValueAt(1, 0));
+		// amis : dans le fichier, pas dans Photos → coché
+		assertEquals(Boolean.TRUE, model.getValueAt(1, 0));
 		assertEquals("famille", model.getValueAt(0, 1));
 		assertEquals("yes", model.getValueAt(0, 2));
 		assertEquals("yes", model.getValueAt(1, 3));
@@ -37,12 +38,12 @@ class FolderRightsTableModelTest {
 	}
 
 	@Test
-	void cocher_modifieLaCible() {
+	void decocher_modifieLaCible() {
 		final FolderRightsTableModel model = model();
-		model.setValueAt(Boolean.TRUE, 1, 0);
+		model.setValueAt(Boolean.FALSE, 1, 0);
 
-		assertEquals(Set.of(FAMILLE, AMIS), model.wantedGroups());
-		assertEquals(Map.of("P:\\a", Set.of(FAMILLE, AMIS)), model.wanted());
+		assertEquals(Set.of(FAMILLE), model.wantedGroups());
+		assertEquals(Map.of("P:\\a", Set.of(FAMILLE)), model.wanted());
 		assertTrue(model.isModified());
 		assertTrue(model.isCellEditable(1, 0));
 		assertFalse(model.isCellEditable(1, 1));
@@ -50,7 +51,7 @@ class FolderRightsTableModelTest {
 
 	@Test
 	void ecartSansChangementDeCase_resteAAppliquer() {
-		// amis : fichier présent mais pas dans Photos ; case décochée = retirer aussi le fichier
+		// amis : fichier présent mais pas dans Photos ; case cochée = ajouter le droit dans Photos
 		assertTrue(model().hasPendingChanges());
 	}
 }

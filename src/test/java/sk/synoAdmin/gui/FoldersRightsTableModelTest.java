@@ -57,7 +57,16 @@ class FoldersRightsTableModelTest {
 
 		assertEquals(Set.of(FAMILLE, AMIS), model.wanted().get("P:\\a\\b"));
 		assertEquals(Set.of(FAMILLE, AMIS), model.wanted().get("P:\\a"));
-		assertEquals(Set.of(), model.wanted().get("P:\\c"));
+		assertEquals(Set.of(AMIS), model.wanted().get("P:\\c"));
+	}
+
+	@Test
+	void caseInitiale_etatDuFichier() {
+		// /c : amis dans le fichier mais pas dans Photos → coché, valider remet Photos d'équerre
+		final FoldersRightsTableModel model = model();
+
+		assertEquals(Boolean.TRUE, model.getValueAt(2, 2));
+		assertEquals(Set.of(AMIS), model.wanted().get("P:\\c"));
 	}
 
 	@Test

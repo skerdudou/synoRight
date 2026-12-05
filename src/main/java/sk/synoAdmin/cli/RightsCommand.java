@@ -49,14 +49,14 @@ public final class RightsCommand extends AbstractCommand {
 		System.out.println(messages.isEmpty() ? Messages.get("cli.rights.none") : String.join(System.lineSeparator(), messages));
 	}
 
-	/** Affiche les droits du dossier et demande les groupes autorisés (Entrée : état actuel de Photos). */
+	/** Affiche les droits du dossier et demande les groupes autorisés (Entrée : état actuel du fichier marqueur). */
 	private static Set<Group> promptGroups(final FolderRights rights) {
 		RightReports.printFolder(rights);
 		final List<FolderRights.GroupRight> list = rights.rights();
 		for (int i = 0; i < list.size(); i++) {
 			System.out.println("  " + (i + 1) + ") " + list.get(i).group().getName());
 		}
-		final String current = IntStream.range(0, list.size()).filter(i -> list.get(i).inPhotos())
+		final String current = IntStream.range(0, list.size()).filter(i -> list.get(i).inFile())
 				.mapToObj(i -> String.valueOf(i + 1)).collect(Collectors.joining(","));
 		Optional<Set<Integer>> selection;
 		do {

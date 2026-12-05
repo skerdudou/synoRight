@@ -13,6 +13,7 @@ import sk.synoAdmin.i18n.Messages;
 
 /**
  * Modèle du tableau des droits d'un dossier : case « Autorisé » éditable, état Photos et fichier en lecture seule.
+ * La case part de l'état du fichier marqueur : valider sans rien toucher remet Photos d'équerre sur les fichiers.
  */
 final class FolderRightsTableModel extends AbstractTableModel implements RightsTableModel {
 
@@ -30,7 +31,7 @@ final class FolderRightsTableModel extends AbstractTableModel implements RightsT
 		this.rights = folderRights.rights();
 		this.wanted = new boolean[rights.size()];
 		for (int i = 0; i < wanted.length; i++) {
-			wanted[i] = rights.get(i).inPhotos();
+			wanted[i] = rights.get(i).inFile();
 		}
 	}
 
@@ -98,10 +99,10 @@ final class FolderRightsTableModel extends AbstractTableModel implements RightsT
 		return groups;
 	}
 
-	/** Une case diffère de l'état initial dans Synology Photos. */
+	/** Une case diffère de l'état initial (fichier marqueur). */
 	boolean isModified() {
 		for (int i = 0; i < wanted.length; i++) {
-			if (wanted[i] != rights.get(i).inPhotos()) {
+			if (wanted[i] != rights.get(i).inFile()) {
 				return true;
 			}
 		}
